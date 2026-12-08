@@ -492,6 +492,7 @@ hit.addEventListener('click', () => { if (!matchMedia('(hover:hover)').matches) 
 $$('.node').forEach(n => n.addEventListener('click', () => { rw.classList.remove('open'); isOpen = false; }));
 
 /* ---------- CANVAS: METEOR, DRONE CURSOR, MOTES & PARTICLES ---------- */
+let mx = 0, my = 0, ang = 0, boost = 0;
 const fx = $('#fx'), fc = fx.getContext('2d'), ps = [], motes = [];
 function rf() { fx.width = innerWidth; fx.height = innerHeight; }
 rf(); addEventListener('resize', rf);
@@ -526,7 +527,6 @@ function burst(x, y, n = 40, sp = 8) {
 
 const dr = $('#drone');
 let dx = innerWidth / 2, dy = innerHeight / 2, tx = dx, ty = dy, vx = 0, fr = 0;
-let mx = 0, my = 0, ang = 0, boost = 0;
 addEventListener('pointermove', e => {
   mx = e.clientX / innerWidth - 0.5;
   my = e.clientY / innerHeight - 0.5;
@@ -608,7 +608,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
       })(t0);
     });
   }
-}), { threshold: 0.05 });
+}), { threshold: 0.01 });
 $$('.chamber').forEach(el => io.observe(el));
 
 $('#mb').onclick = () => $('#nav').classList.toggle('open');
@@ -637,7 +637,7 @@ const AI_KB = [
   { rx: /honor|award|amazon|isro|iit|nptel|saeiss|achievement/i, route: 'vault_honors', k: null, label: 'Jump to The Vault →',
     ans: 'Selected for Amazon ML Summer School (Jul 2026), Top 20 in ISRO Robotics Challenge 2025, IIT Madras NPTEL AI Search Methods, AIR 16 in SAEISS Drone Challenge, AIR 3 at IIT Indore, and Top 30 of 300+ at IIT Bombay.' },
   { rx: /hire|fit|why|role|stack|skill|sde|education|gpa/i, route: 'role_fit', k: 'bulk', label: 'Inspect Backend Work →',
-    ans: 'Tashvi is a B.Tech CS student at SGSITS Indore (7.81 GPA, 2023–2027) shipping production distributed backends (Node.js, gRPC, RabbitMQ, PostgreSQL, Docker/K8s) and AI pipelines (Python, FastAPI, LangGraph, Qdrant, RAGAS).' }
+    ans: 'Tashvi is a fourth-year B.Tech Computer Engineering student at SGSITS Indore (7.81 GPA, 2023–2027) shipping production distributed backends (Node.js, gRPC, RabbitMQ, PostgreSQL, Docker/K8s) and AI pipelines (Python, FastAPI, LangGraph, Qdrant, RAGAS).' }
 ];
 
 function askAgent(q) {
