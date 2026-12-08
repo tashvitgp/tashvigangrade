@@ -597,19 +597,19 @@ $$('.chamber').forEach(c => spy.observe(c));
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) {
-    e.target.querySelectorAll('[data-c]').forEach(el => {
-      if (el.dataset.done) return;
-      el.dataset.done = '1';
-      const to = +el.dataset.c, t0 = performance.now();
-      (function s(n) {
-        const k = Math.min((n - t0) / 1400, 1);
-        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString() + (k === 1 ? el.dataset.s : '');
-        if (k < 1) requestAnimationFrame(s);
-      })(t0);
-    });
+    const el = e.target;
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const to = +el.dataset.c, t0 = performance.now();
+    (function s(n) {
+      const k = Math.min((n - t0) / 1200, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString() + (k === 1 ? el.dataset.s : '');
+      if (k < 1) requestAnimationFrame(s);
+    })(t0);
+    io.unobserve(el);
   }
 }), { threshold: 0.01 });
-$$('.chamber').forEach(el => io.observe(el));
+$$('[data-c]').forEach(el => io.observe(el));
 
 $('#mb').onclick = () => $('#nav').classList.toggle('open');
 links.forEach(l => l.addEventListener('click', () => $('#nav').classList.remove('open')));
