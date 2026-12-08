@@ -1,0 +1,11 @@
+{
+  "name": "tashvigangrade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tashvi Gangrade — AI & Backend Systems Engineer Portfolio",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "node -e \"console.log('Static web app ready for Vercel')\"",
+    "deploy": "npx vercel --prod"
+  }
+}

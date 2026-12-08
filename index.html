@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amber">
+<head>
+<meta charset="utf-8">
+<title>Tashvi Gangrade — AI &amp; Backend Systems Engineer</title>
+<meta name="description" content="Portfolio of Tashvi Gangrade — Software Engineer building fault-tolerant backend systems, agentic RAG pipelines, and machine learning architectures.">
+<meta property="og:title" content="Tashvi Gangrade — AI & Backend Systems Engineer">
+<meta property="og:description" content="Step inside the engineering portfolio of Tashvi Gangrade: distributed backends, agentic RAG, and real-time ML systems.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324160F'/%3E%3Cpath d='M8 11h16M16 11v12' stroke='%23EBA86C' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='2.5' fill='%23FCF8F2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Receding architectural corridor frames -->
+<div id="corridor" aria-hidden="true">
+  <div class="portal-frame pf1" id="pf1"></div>
+  <div class="portal-frame pf2" id="pf2"></div>
+  <div class="portal-frame pf3" id="pf3"></div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<!-- Quadcopter Drone Cursor -->
+<div id="drone"><svg viewBox="0 0 80 80">
+  <g stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"><line x1="40" y1="40" x2="14" y2="14"/><line x1="40" y1="40" x2="66" y2="14"/><line x1="40" y1="40" x2="14" y2="66"/><line x1="40" y1="40" x2="66" y2="66"/></g>
+  <g id="dr-rot" fill="rgba(194,89,40,0.22)" stroke="#c25928" stroke-width="1"><ellipse class="rot" cx="14" cy="14" rx="13" ry="3"/><ellipse class="rot" cx="66" cy="14" rx="13" ry="3"/><ellipse class="rot" cx="14" cy="66" rx="13" ry="3"/><ellipse class="rot" cx="66" cy="66" rx="13" ry="3"/></g>
+  <g fill="#1a1f24" stroke="#c9d1d9"><circle cx="14" cy="14" r="3.5"/><circle cx="66" cy="14" r="3.5"/><circle cx="14" cy="66" r="3.5"/><circle cx="66" cy="66" r="3.5"/></g>
+  <rect x="31" y="31" width="18" height="18" rx="5" fill="#24160f" stroke="#fcf8f2" stroke-width="1.5"/>
+  <circle id="dr-eye" cx="40" cy="36" r="3.2" fill="#eba86c"/>
+  <circle id="dr-l1" cx="14" cy="14" r="1.6" fill="#eba86c"/>
+  <circle id="dr-l2" cx="66" cy="14" r="1.6" fill="#eba86c"/>
+  <circle cx="14" cy="66" r="1.6" fill="#e63b19"/>
+  <circle cx="66" cy="66" r="1.6" fill="#e63b19"/>
+</svg></div>
+
+<!-- Spatial Floorplan Depth Map -->
+<aside class="floorplan" aria-label="Depth Map">
+  <a class="fp-dot on" href="#gate" data-fp="gate"><span>00m · Front Gate</span></a>
+  <a class="fp-dot" href="#atrium" data-fp="atrium"><span>25m · Atrium</span></a>
+  <a class="fp-dot" href="#engine" data-fp="engine"><span>50m · Work</span></a>
+  <a class="fp-dot" href="#lab" data-fp="lab"><span>75m · Projects</span></a>
+  <a class="fp-dot" href="#core" data-fp="core"><span>100m · Stack</span></a>
+  <a class="fp-dot" href="#vault" data-fp="vault"><span>125m · Vault</span></a>
+</aside>
+
+<!-- Floating Pill Navigation -->
+<div class="nav-wrap">
+  <nav id="nav">
+    <a class="brand" href="#gate">Tashvi.</a>
+    <span class="depth-pill" id="depthPill">GATE · 00M</span>
+    <a class="l" href="#atrium">Atrium</a>
+    <a class="l" href="#engine">Work</a>
+    <a class="l" href="#lab">Projects</a>
+    <a class="l" href="#core">Stack</a>
+    <a class="l" href="#vault">Vault</a>
+    <button class="cmd-btn" id="openCmd">⌘K</button>
+    <a class="cta-nav" href="#vault">Let's Talk</a>
+    <button id="mb" aria-label="Menu">MENU</button>
+  </nav>
+</div>
+
+<!-- STAGE 00: THE FRONT GATE -->
+<header class="gate-shell" id="gate">
+  <div class="gate-diag" id="gateDiag"></div>
+  <div class="gate-watermark" id="gateWater">TASHVI</div>
+  <div class="gate-lamp" aria-hidden="true"><div class="gate-cord"></div><div class="gate-bulb"></div></div>
+
+  <div class="gate-left">
+    <span class="gate-eyebrow"><i></i>Threshold 00m · Open to AI &amp; Backend SDE Roles</span>
+    <h1 class="gate-title">You’re at the <em>front gate.</em><br>Step inside.</h1>
+    <p class="gate-sub">I’m <b>Tashvi Gangrade</b> — a software engineer building fault-tolerant distributed backends, agentic RAG pipelines, and real-time ML systems. Scroll or enter to walk through each chamber.</p>
+    <div class="gate-actions">
+      <a class="btn-enter" href="#atrium" id="enterBtn">Enter the Atrium ↓</a>
+      <a class="btn-ghost" href="#vault">Go straight to Contact</a>
+    </div>
+    <div class="gate-note">↗ Hover the meteor to jump straight to any interior room</div>
+  </div>
+
+  <div class="rock-stage" id="rw">
+    <canvas id="rock" width="900" height="900"></canvas>
+    <svg class="lines" id="lines" viewBox="0 0 100 100"></svg>
+    <div class="hit" id="hit" title="Hover to reveal interior rooms"></div>
+  </div>
+</header>
+
+<!-- INTERIOR CHAMBERS -->
+<main class="interior">
+
+  <!-- ROOM 01: ATRIUM (25m) -->
+  <section class="chamber" id="atrium" data-depth="ATRIUM · 25M">
+    <div class="chamber-bar"><span>Room 01 · The Atrium</span><b>Depth 25m Inside</b></div>
+    <h2>Backend rigor meets <em>applied</em> AI engineering.</h2>
+    <div class="about-grid">
+      <p class="about-lead">I’m a third-year <b>Computer Engineering</b> student at SGSITS, Indore. Inside these rooms are the production microservices I ship at a US physical security startup, alongside the <b>agentic RAG and ML pipelines</b> I engineer end to end.</p>
+      <dl class="ledger">
+        <div><dt>Now</dt><dd>Backend Developer Intern<small>Renaissance Technologies</small></dd></div>
+        <div><dt>Degree</dt><dd>B.Tech, Computer Engineering<small>SGSITS, Indore · GPA 7.81 · 2023 – 2027</small></dd></div>
+        <div><dt>Prior</dt><dd>Class 12th, CBSE<small>Kendriya Vidyalaya Ujjain · 91.2%</small></dd></div>
+        <div><dt>Focus</dt><dd>AI &amp; Backend SDE<small>Microservices · RAG · Distributed Data</small></dd></div>
+      </dl>
+    </div>
+    <div class="tenets">
+      <div class="tenet"><span>01 · RELIABILITY</span><h4>Idempotent by Default</h4><p>Renewable leases, row-level locks, and dead-letter recovery so partial crashes never corrupt access state.</p></div>
+      <div class="tenet"><span>02 · INTELLIGENCE</span><h4>Grounded Hybrid RAG</h4><p>Intent-routed retrieval pairing dense Qdrant vectors with deterministic PostgreSQL filters and RAGAS evals.</p></div>
+      <div class="tenet"><span>03 · OWNERSHIP</span><h4>API to Kubernetes</h4><p>Contract-first gRPC &amp; OpenAPI specs, containerized with Docker, CronJobs, and live observability via Lens.</p></div>
+    </div>
+    <div class="kpi-bar">
+      <div><b data-c="10000" data-s="">0</b><small>IDENTITIES / BULK RUN</small></div>
+      <div><b data-c="100" data-s="K">0</b><small>ACCESS PAIRS PROCESSED</small></div>
+      <div><b data-c="31" data-s="K">0</b><small>REVIEWS IN AGENTIC RAG</small></div>
+      <div><b data-c="94" data-s="%">0</b><small>PHISHING MODEL ACCURACY</small></div>
+    </div>
+    <div class="next-door"><span>Continue deeper inside →</span><a class="door-btn" href="#engine">Open Room 02: Engine Room (50m) ↓</a></div>
+  </section>
+
+  <!-- ROOM 02: ENGINE ROOM (50m) -->
+  <section class="chamber" id="engine" data-depth="ENGINE ROOM · 50M">
+    <div class="chamber-bar"><span>Room 02 · Engine Room</span><b>Depth 50m Inside</b></div>
+    <h2>Production systems <em>shipped</em> in the field.</h2>
+    <div class="work-bento" id="workBento"></div>
+    <div class="next-door"><span>Step past the engine room →</span><a class="door-btn" href="#lab">Open Room 03: AI Lab (75m) ↓</a></div>
+  </section>
+
+  <!-- ROOM 03: AI LAB (75m) -->
+  <section class="chamber" id="lab" data-depth="AI LAB · 75M">
+    <div class="chamber-bar"><span>Room 03 · The AI Lab</span><b>Depth 75m Inside</b></div>
+    <h2>Systems engineered <em>from scratch.</em></h2>
+    <div class="proj-note">Hover any project to enlarge it &amp; inspect the live architecture — click to open the full case file.</div>
+    <div class="deck" id="deck"></div>
+    <div class="next-door"><span>Descend to the core →</span><a class="door-btn" href="#core">Open Room 04: Core Stack (100m) ↓</a></div>
+  </section>
+
+  <!-- ROOM 04: CORE STACK (100m) -->
+  <section class="chamber" id="core" data-depth="CORE STACK · 100M">
+    <div class="chamber-bar"><span>Room 04 · Core Architecture</span><b>Depth 100m Inside</b></div>
+    <h2>Tools mapped to <em>real deployments.</em></h2>
+    <div class="stack-shell">
+      <div class="stack-layers" id="stackLayers"></div>
+      <aside class="stack-inspector" id="stackInspector" aria-live="polite"></aside>
+    </div>
+    <div class="next-door"><span>Reach the innermost chamber →</span><a class="door-btn" href="#vault">Open Room 05: The Vault (125m) ↓</a></div>
+  </section>
+
+  <!-- ROOM 05: THE VAULT (125m) -->
+  <section class="chamber" id="vault" data-depth="THE VAULT · 125M">
+    <div class="chamber-bar"><span>Room 05 · The Vault</span><b>Depth 125m · Innermost Room</b></div>
+    <h2>Honors &amp; <em>direct contact.</em></h2>
+    <div class="aw-tabs" id="awTabs">
+      <button class="aw-tab on" data-awf="all">All Honors (6)</button>
+      <button class="aw-tab" data-awf="ai">AI &amp; ML (2)</button>
+      <button class="aw-tab" data-awf="nat">National Robotics &amp; Aero (4)</button>
+    </div>
+    <div class="aw-grid" id="al"></div>
+    <div class="vault-contact">
+      <div style="flex:1;min-width:260px">
+        <div class="inquiry-row" id="inqRow">
+          <span class="inquiry-lbl">TAILOR EMAIL FOR:</span>
+          <button class="inq-pill on" type="button" data-subj="AI & Backend SDE Opportunity">AI &amp; Backend SDE</button>
+          <button class="inq-pill" type="button" data-subj="Backend / Distributed Systems Role">Backend Systems</button>
+          <button class="inq-pill" type="button" data-subj="AI / RAG Engineering Role">AI / RAG Engineer</button>
+        </div>
+        <a class="mail" id="mailLink" href="mailto:tashvi.gangrade2006@gmail.com?subject=AI%20%26%20Backend%20SDE%20Opportunity">tashvi.gangrade2006@gmail.com</a>
+        <div class="cr">
+          <button class="btn-enter" id="copy">Copy email</button>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/tashvi-gangrade-b5b7612b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn-ghost" href="https://github.com/tashvitgp" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="stCircle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+        <circle cx="60" cy="60" r="56" fill="none" stroke="var(--ln)" stroke-dasharray="3 3"/>
+        <text fill="var(--mut)" font-size="9" font-family="monospace" letter-spacing="2.3">
+          <textPath href="#stCircle">AI SYSTEMS · BACKEND SDE · 2026 · INDORE · </textPath>
+        </text>
+        <circle cx="60" cy="60" r="6" fill="var(--hi)"/>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Tashvi Gangrade · Indore, India</span>
+  <span style="display:flex;gap:16px;flex-wrap:wrap">
+    <a href="https://github.com/tashvitgp" target="_blank" rel="noopener" style="text-decoration:none">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/tashvi-gangrade-b5b7612b7/" target="_blank" rel="noopener" style="text-decoration:none">LinkedIn ↗</a>
+    <a href="#gate" style="text-decoration:none">Return to Front Gate ↑</a>
+  </span>
+</footer>
+
+<!-- Editorial Theme Dock (Amber Default, Etale Removed) -->
+<div class="theme-dock" role="group" aria-label="Theme Switcher">
+  <span class="theme-lbl">THEMES</span>
+  <button class="th-btn active" data-th="amber"><span class="th-sw" style="background:#c25928"></span>Amber ★</button>
+  <button class="th-btn" data-th="sageburgundy"><span class="th-sw" style="background:#5b1824"></span>Sage &amp; Burgundy</button>
+  <button class="th-btn" data-th="swayline"><span class="th-sw" style="background:#e8c47a"></span>Swayline</button>
+  <button class="th-btn" data-th="apricity"><span class="th-sw" style="background:#efe696"></span>Apricity</button>
+</div>
+
+<!-- AI Portfolio Agent -->
+<button class="ai-fab" id="aiFab" aria-label="Ask Tashvi's AI Assistant"><i></i><span>Ask Tashvi's AI</span></button>
+<aside id="aiDrawer" aria-label="Portfolio AI Assistant">
+  <div class="ai-head">
+    <div><b>Tashvi.AI</b><small>Intent-routed recruiter assistant</small></div>
+    <button class="ai-close" id="aiClose" aria-label="Close">✕</button>
+  </div>
+  <div class="ai-log" id="aiLog">
+    <div class="ai-msg bot"><span class="ai-route">[Router: ready]</span>Ask about Tashvi’s backend microservices, Agentic RAG pipeline, ML projects, or honors.</div>
+  </div>
+  <div class="ai-chips">
+    <button class="ai-chip" type="button" data-q="Explain the 10K Bulk Ops architecture">10K Bulk Ops</button>
+    <button class="ai-chip" type="button" data-q="How does her Agentic RAG work?">Agentic RAG</button>
+    <button class="ai-chip" type="button" data-q="Why hire Tashvi for AI & Backend?">AI &amp; Backend Fit</button>
+    <button class="ai-chip" type="button" data-q="What are her honors?">Honors</button>
+  </div>
+  <form class="ai-form" id="aiForm">
+    <input id="aiIn" placeholder="Ask about gRPC, RAG, Python, honors..." autocomplete="off">
+    <button type="submit">Ask</button>
+  </form>
+</aside>
+
+<div id="modal" aria-hidden="true">
+  <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button id="x" aria-label="Close">✕</button>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<div id="cmdk" aria-hidden="true">
+  <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <input class="cmd-in" id="cmdIn" placeholder="Enter a room, open case file, or switch theme..." autocomplete="off">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
